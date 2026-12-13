@@ -1,6 +1,6 @@
 > DRAFT – finalise before publishing (see docs/PRE-PUBLISH-CHECKLIST.md)
 
-# Bug Report: Státní svátky o víkendu
+# Bug Report: Svátky o víkendu
 
 **Název:** POST /Vacation: Státní a ostatní svátky připadající na sobotu/neděli, jsou chybně zapisovány jako dovolená.  
 **Prostředí:** {{baseUrl}} (Ověřený běh: 19. 10. 2026)  
