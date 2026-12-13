@@ -1,15 +1,15 @@
-# AI review notes
+# Poznámky z AI review
 
-Real incidents from this project: what went wrong, how it was caught, the rule I took from it.
+Reálné incidenty z tohoto projektu: co se pokazilo, jak jsem na to přišel a co jsem si z toho odnesl.
 
-| # | What happened | How it was caught | Rule |
-|---|---------------|-------------------|------|
-| 1 | Pasted code *fragments* (`// ...`) → a stray top-level `pm.expect(days, ...)` → `ReferenceError`, Runner showed "No tests found" and 31 Errors | Runner summary (Errors ≠ Failed) + console | Ask for complete files, not snippets. A script error is not a failed test, and it can stop the iteration. |
-| 2 | AI claim "CSV values are always strings" was wrong – Postman types numbers/booleans. `=== "true"` made true rows false (5 false failures) | `console.log` of the iteration data | Verify assumptions in a log; normalise input and add a guard test that fails loudly. |
-| 3 | Vague instruction "add `evidence` analogously" → `evidence is not defined` in all 31 GET tests: 42 red = 11 real + 31 test errors | Failures had no `[BUG-n]` tag and said `ReferenceError` | Triage red tests: tag = known defect, ReferenceError/TypeError = test bug, Errors = request/environment. |
-| 4 | Chain V2 reads its days from the API response, so it stays green when the API writes the wrong day | Predicting the result of `2028-05-08 → ["2028-08-05"]`, then a manual probe | Expectations must be independent of the response: compute them from the request inputs (oracle). |
-| 5 | The oracle assertion had to be proven able to fail: sabotage line `expected.pop()` – first placed outside the test function → `ReferenceError`, the test never registered | Runner showed "All tests 1", Errors 1 | A test that never registers cannot fail. Check test counts, and re-run after removing the sabotage. |
-| 6 | AI-written bug reports contained invented/paraphrased messages and mixed persons/dates | Cross-check against raw console logs (script) | Verbatim quotes only; evidence table; unknown values as `API vrátí HTTP 200 s MarkedDays = [] a zprávou "Žádné nové dny dovolené (vše již zapsáno nebo jen víkendy/svátky)."` / `HTTP 200, MarkedDays = ["YYYY-MM-DD"], zpráva Zapsáno 1 dní dovolené… GET /VacationCheck vrací IsVacation: true.`. |
-| 7 | My mentor misread a screenshot ("dni" vs "dní"); the raw log said "dní" | Raw log export | Verify against raw data, not against pictures – including claims from AI. |
-| 8 | Postman's built-in "fix" suggestions can hide a symptom | Accepted only when two independent signals agreed (`Invalid protocol: get https:` + console showing `GET get https://…` → stray `GET ` in the URL field) | Accept a fix only if the root cause is confirmed. |
-| 9 | Spec quote was edited to fit my interpretation | Compared reports against each other | Quote the specification verbatim; keep interpretation separate and marked `[OVĚŘIT SPEC]`. |
+| # | Co se stalo | Jak jsem to zachytil | Pravidlo |
+|---|---|---|---|
+| 1 | Vložil jsem útržky kódu (`// ...`) → zbloudilé `pm.expect(days, ...)` na nejvyšší úrovni skriptu → `ReferenceError`. Runner hlásil „No tests found“ a 31 Errors. | Souhrn Runneru (Errors ≠ Failed) a konzole | Chtít celé soubory, ne útržky. Chyba skriptu není neúspěšný test a může zastavit iteraci. |
+| 2 | Tvrzení AI „hodnoty z CSV jsou vždy řetězce“ bylo nepravdivé, Postman převádí čísla a booleany na jejich typy. `=== "true"` udělalo z řádků s `true` hodnotu `false` (5 falešných selhání). | `console.log` dat iterace | Předpoklady ověřit v logu. Vstup normalizovat a přidat kontrolní (guard) test, který selže hlasitě. |
+| 3 | Vágní pokyn „doplň `evidence` obdobně“ → `evidence is not defined` ve všech 31 GET testech: 42 červených = 11 skutečných + 31 chyb testu. | Selhání neměla štítek `[BUG-n]` a hlásila `ReferenceError` | Červené testy třídit: štítek = známá vada, `ReferenceError`/`TypeError` = chyba testu, Errors = požadavek nebo prostředí. |
+| 4 | Řetěz V2 čte dny z odpovědi API, takže zůstane zelený, i když API zapíše špatný den. | Předpovědí výsledku pro `2028-05-08 → ["2028-08-05"]` a ručním pokusem (sondou) | Očekávání musí být nezávislé na odpovědi: spočítat je ze vstupů požadavku (oracle). |
+| 5 | U asserce s oraclem bylo nutné dokázat, že umí selhat. Sabotážní řádek `expected.pop()` jsem nejdřív umístil mimo testovací funkci → `ReferenceError`, test se nezaregistroval. | Runner ukázal „All tests 1“, Errors 1 | Test, který se nezaregistruje, nemůže selhat. Kontrolovat počty testů a po odstranění sabotáže spustit znovu. |
+| 6 | Hlášení vad psaná s AI obsahovala vymyšlené nebo parafrázované hlášky a směšovala osoby a data. | Porovnání se surovými logy z konzole (skript) | Jen doslovné citáty. Tabulka důkazů. Neznámé hodnoty označit `[OVĚŘIT]`. *(Pozn.: ověřit v git historii původní znění.)* |
+| 7 | Můj mentor špatně přečetl screenshot („dni“ vs. „dní“). Surový log říkal „dní“. | Export surového logu | Ověřovat proti surovým datům, ne proti obrázkům, a to i u tvrzení od AI. |
+| 8 | Vestavěné „opravy“ v Postmanu mohou skrýt příznak. | Přijato až ve chvíli, kdy se shodly dva nezávislé signály (`Invalid protocol: get https:` + konzole ukazující `GET get https://…` → zbloudilé `GET ` v poli URL) | Opravu přijmout jen tehdy, když je potvrzená skutečná příčina. |
+| 9 | Citát ze specifikace byl upraven, aby seděl na můj výklad. | Porovnání hlášení mezi sebou | Specifikaci citovat doslova. Výklad držet zvlášť a označit `[OVĚŘIT SPEC]`. |
