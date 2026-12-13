@@ -9,11 +9,11 @@ date,expectedMarkedCount,expectedIsVacation,knownBug,note
 2028-05-15,1,true,,pracovní den, kontrola
 2026-10-17,0,false,,obyčejná sobota
 2027-05-15,0,false,,obyčejná sobota
-2027-05-08,0,false,,sobota + 8. 5., vynecháno (3x)
+2027-05-08,0,false,,sobota + 8. 5.
 2026-10-28,0,false,,státní svátek ve všední den
 2026-12-24,0,false,,Štědrý den
 2027-12-24,0,false,,Štědrý den
-2027-07-05,0,false,,Cyril a Metoděj (vynecháno 2x)
+2027-07-05,0,false,,Cyril a Metoděj
 2027-07-06,0,false,,Jan Hus
 2027-09-28,0,false,,Den české státnosti
 2027-11-17,0,false,,Den boje za svobodu
@@ -27,6 +27,6 @@ date,expectedMarkedCount,expectedIsVacation,knownBug,note
 2028-10-28,0,false,BUG-2,sobota + Den vzniku státu zapsán
 2027-03-26,0,false,BUG-3,Velký pátek zapsán
 2028-04-17,0,false,BUG-3,Velikonoční pondělí zapsáno
-2028-07-05,0,false,BUG-3,Cyril a Metoděj zapsán (3x)
+2028-07-05,0,false,BUG-3,Cyril a Metoděj zapsán
 2028-07-06,0,false,BUG-3,Jan Hus zapsán
 2028-11-17,0,false,BUG-3,Den boje za svobodu zapsán
