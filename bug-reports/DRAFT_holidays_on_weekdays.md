@@ -1,6 +1,6 @@
 > DRAFT – finalise before publishing (see docs/PRE-PUBLISH-CHECKLIST.md)
 
-# Bug Report: Státní svátky ve všední den
+# Bug Report: Státní a ostatní svátky ve všední den
 
 **Název:** POST /Vacation: Státní a ostatní svátky připadající na všední dny, jsou chybně zapisovány jako dovolená.  
 **Prostředí:** {{baseUrl}} (Testováno: 14. , 15. , 16. a 17. 10. 2026)  
