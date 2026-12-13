@@ -12,7 +12,7 @@
 - [ ] Remove counts that no log supports ("3×", "3 pokusy"); cite the verified runs (18 and 19 Oct) and say earlier findings had no logs.
 - [ ] Fix sentences: weekend report ("…1 (…) byly vynechány"), weekday report (first sentence has no verb).
 - [ ] Titles say "jsou chybně zapisovány" but it is 5 of 6 / 5 of 15 – write "některé".
-- [ ] Spec says "české státní svátky". Check in the law which of the tested days are "státní" and which "ostatní svátky" (e.g. 1 May, Good Friday, Easter Monday, 24–26 Dec) – keep `[OVĚŘIT SPEC]` where unclear.
+- [x] Spec says "české státní svátky". Check in the law which of the tested days are "státní" and which "ostatní svátky" (e.g. 1 May, Good Friday, Easter Monday, 24–26 Dec) – keep `[OVĚŘIT SPEC]` where unclear.
 
 ## Repo
 - [ ] Add exported Postman collection (README placeholder).
