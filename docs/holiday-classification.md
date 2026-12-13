@@ -1,6 +1,6 @@
 # Klasifikace svátků podle zákona č. 245/2000 Sb.
 
-Přehled všech 31 testovacích dat rozdělený podle [zákona č. 245/2000 Sb., ve znění zákona č. 59/2026 Sb. (účinném od 13. 5. 2026)](https://e-sbirka.gov.cz/sb/2000/245/2026-05-13). [Novela č. 59/2026 Sb.](https://www.zakonyprolidi.cz/cs/2026-59) doplnila pouze významný den v § 4 (30. březen – Den české vlajky); § 1 a § 2 zůstávají beze změny. `[OVĚRENO]` 13.12.2026. Vstupní CSV soubor zůstává beze změny.
+Přehled všech 31 testovacích dat rozdělený podle [zákona č. 245/2000 Sb., ve znění zákona č. 59/2026 Sb. (účinném od 13. 5. 2026)](https://e-sbirka.gov.cz/sb/2000/245/2026-05-13). [Novela č. 59/2026 Sb.](https://www.zakonyprolidi.cz/cs/2026-59) doplnila pouze významný den v § 4 (30. březen – Den české vlajky); § 1 a § 2 zůstávají beze změny. `[POZOROVÁNO]` 13. 12. 2026 jsem porovnal text § 1 a § 2 v aktuálním znění s tabulkou a našel jsem shodu. Vstupní CSV soubor zůstává beze změny.
 
 ## Nesvátky (10)
 
