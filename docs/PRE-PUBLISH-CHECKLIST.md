@@ -17,4 +17,4 @@
 ## Repo
 - [ ] Add exported Postman collection (README placeholder).
 - [ ] Fill README placeholders `[DOPLNIT RUČNĚ]`; pick a licence (e.g. MIT) for the scripts.
-- [x] Rewrite `docs/ai-review-notes.md` in your own words.
+- [ ] Rewrite `docs/ai-review-notes.md` in your own words.
