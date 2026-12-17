@@ -44,6 +44,7 @@ data/                          regresní tabulka (očekávání podle specifikac
 evidence/                      očištěné výsledky skutečných běhů
 bug-reports/                   koncepty hlášení vad
 docs/                          poznámky z AI review, kontrolní seznam před zveřejněním
+screenshots/                   důkazy k experimentům
 ```
 
 ## Práce s AI
@@ -52,10 +53,12 @@ AI jsem používal k návrhu skriptů a hlášení a každý výsledek jsem pak 
 
 ---
 
-(Oddíl „Případové studie a řešení problémů z praxe“ zůstává beze změny, je už česky.)
+## Testované API
+
+**Testované API**. Jde o školicí API vytvořené pro výuku testerů, podle zadání školení obsahuje záměrné chyby. Adresu služby zde neuvádím a proměnná `baseUrl` je v exportu kolekce prázdná. Písemný souhlas vlastníka se zveřejněním adresy zatím nemám. Chování ověřeno během Runneru 17. 12. 2026: 217 testů, 21 očekávaných selhání. [výstup z posledního běhu](screenshots/Run_17122026.png)
 
 ---
 
 ## Licence
 
-Výukové API, zveřejnění ústně potvrzeno zadavatelem.
+MIT, viz soubor `LICENSE`.
