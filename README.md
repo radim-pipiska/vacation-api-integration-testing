@@ -17,7 +17,7 @@ z QA Testera na Integration Test Engineera se zaměřením na
 - **Řetězení požadavků + smyčka**: `POST /Vacation` → `GET /VacationCheck` pro každý vrácený den.
 - **Nezávislý oracle** pro řetěz (očekávané dny spočítané ze vstupů požadavku, v UTC)
   a **sabotážní kontrola**, která dokazuje, že aserce umí selhat.
-- **Důkazy** exportované ze skutečných běhů (`evidence/`), skriptem porovnané s regresní tabulkou.
+- **Důkazy** exportované ze skutečných běhů (`evidence/`).
 
 ## Nálezy (viz `bug-reports/`, koncepty)
 
