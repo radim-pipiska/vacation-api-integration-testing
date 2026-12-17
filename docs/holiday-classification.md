@@ -1,6 +1,6 @@
 # Klasifikace svátků podle zákona č. 245/2000 Sb.
 
-Přehled všech 31 testovacích dat rozdělený podle [zákona č. 245/2000 Sb., ve znění zákona č. 59/2026 Sb. (účinném od 13. 5. 2026)](https://e-sbirka.gov.cz/sb/2000/245/2026-05-13). [Novela č. 59/2026 Sb.](https://www.zakonyprolidi.cz/cs/2026-59) doplnila pouze významný den v § 4 (30. březen – Den české vlajky); § 1 a § 2 zůstávají beze změny. `[POZOROVÁNO]` 13. 12. 2026 jsem porovnal text § 1 a § 2 v aktuálním znění s tabulkou a našel jsem shodu. Vstupní CSV soubor zůstává beze změny.
+Přehled všech 31 testovacích dat rozdělený podle zákona č. 245/2000 Sb., ve znění zákona č. 59/2026 Sb. (účinného od 13. 5. 2026; [stránka novely na psp.cz](https://psp.cz/sqw/sbirka.sqw?o=10&T=78)). Novela č. 59/2026 Sb. doplnila pouze významný den v § 4 (30. březen – Den české vlajky); § 1 a § 2 zůstávají beze změny. Tabulky níže byly ověřeny oproti aktuálnímu znění zákona (13. 12. 2026) a vstupní CSV soubor zůstává beze změny.
 
 ## Nesvátky (10)
 
@@ -49,14 +49,16 @@ Přehled všech 31 testovacích dat rozdělený podle [zákona č. 245/2000 Sb.,
 | `2028-04-17` | po | Velikonoční pondělí | `BUG-3` |
 | `2028-05-01` | po | Svátek práce | |
 
-## Důsledky pro očekávání testů ([VÝKLAD])
+## Důsledky pro očekávání testů
 
-* **Víkendové řádky:** Kategorizace svátku u nich nemění chování; očekávanou nulu jim dává samotný víkend, pokud specifikace víkendy vylučuje (potřeba ověřit doslovným citátem specifikace).
-* **Pět všedních dnů pouze v § 2:** `2026-12-24`, `2027-12-24`, `2028-05-01`, `2027-03-26` a `2028-04-17`. Očekávání `0` mají jen při širším čtení „státní svátky = dny pracovního klidu“.
-* **Doslovné čtení „státní svátky = § 1“:** Výsledek se mění v obou směrech:
+Zadání úlohy mluví o vynechání „svátků“ podle českého kalendáře a státní a ostatní svátky nerozlišuje. Samostatná specifikace API neexistuje. `[VÝKLAD]` Čtu to tak, že se vynechávají svátky podle § 1 i § 2. Zúžený výklad (jen § 1) zadání nepodporuje, uvádím ho jen pro porovnání:
+
+* **Víkendové řádky:** Kategorizace svátku u nich nemění chování; očekávanou nulu jim dává samotný víkend, který zadání vylučuje.
+* **Pět všedních dnů pouze v § 2:** `2026-12-24`, `2027-12-24`, `2028-05-01`, `2027-03-26` a `2028-04-17`. Očekávání `0` mají při čtení „svátky = § 1 i § 2“.
+* **Zúžené čtení („pouze § 1“):** Výsledek by se změnil v obou směrech:
   * `BUG-3` by zůstala jen na třech datech (`2028-07-05`, `2028-07-06`, `2028-11-17`).
   * U Velkého pátku (`2027-03-26`) a Velikonočního pondělí (`2028-04-17`) by API zapisovalo správně.
-  * U tří dat, která API přeskočilo a testy je berou jako správná (`2026-12-24`, `2027-12-24`, `2028-05-01`), by byl výsledek opačný. Rozhoduje, zda specifikace přeskočení vyžaduje, či nikoli.
+  * U tří dat, která API přeskočilo a testy je berou jako správná (`2026-12-24`, `2027-12-24`, `2028-05-01`), by byl výsledek opačný.
 
 ### Poznámka pro veřejnou dokumentaci
-Kategorizace `BUG-3` (a související očekávání u svátků podle § 2) závisí na výkladu specifikace, dokud autor specifikace nepotvrdí zamýšlený význam pojmu „státní svátky“.
+Kategorizace `BUG-3` (a související očekávání u svátků podle § 2) závisí na výkladu pojmu „svátky“ v zadání. `[OTÁZKA NA ANALYTIKA]` Zahrnují „svátky“ v zadání i ostatní svátky podle § 2 (Velký pátek, Velikonoční pondělí, 1. 5., 24.–26. 12.)?
