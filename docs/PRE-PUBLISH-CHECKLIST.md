@@ -15,6 +15,6 @@
 - [x] Spec says "české státní svátky". Check in the law which of the tested days are "státní" and which "ostatní svátky" (e.g. 1 May, Good Friday, Easter Monday, 24–26 Dec) – keep `[OVĚŘIT SPEC]` where unclear.
 
 ## Repo
-- [ ] Add exported Postman collection (README placeholder).
-- [ ] Fill README placeholders `[DOPLNIT RUČNĚ]`; pick a licence (e.g. MIT) for the scripts.
-- [ ] Rewrite `docs/ai-review-notes.md` in your own words.
+- [x] Add exported Postman collection (README placeholder).
+- [x] Fill README placeholders `[DOPLNIT RUČNĚ]`; pick a licence (e.g. MIT) for the scripts.
+- [x] Rewrite `docs/ai-review-notes.md` in your own words.
