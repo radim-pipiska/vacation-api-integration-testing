@@ -1,9 +1,9 @@
 # Pre-publish checklist (delete this file before publishing)
 
 ## Confidentiality
-- [ ] Confirm the API and its specification are OK to publish (employer/client). If unsure: anonymise, keep `{{baseUrl}}`, paraphrase instead of quoting the spec.
-- [ ] No cookies, tokens, IPs or raw console logs in the repo (`.gitignore` excludes `Log_*.txt`). Evidence files here are sanitised extracts.
-- [ ] Postman export: check collection variables (export contains *initial* values only), no secrets in headers.
+- [x] Confirm the API and its specification are OK to publish (employer/client). If unsure: anonymise, keep `{{baseUrl}}`, paraphrase instead of quoting the spec.
+- [x] No cookies, tokens, IPs or raw console logs in the repo (`.gitignore` excludes `Log_*.txt`). Evidence files here are sanitised extracts.
+- [x] Postman export: check collection variables (export contains *initial* values only), no secrets in headers.
 
 ## Bug reports (drafts → final)
 - [ ] BUG-1: make the 20 Oct 2026 probe (RP309385) the primary reproduction – all 4 steps are verified in `evidence/probe_*`. Steps "GET 2028-08-05 → true" for 18 and 19 Oct are **not** in the logs: remove or mark as not verified.
