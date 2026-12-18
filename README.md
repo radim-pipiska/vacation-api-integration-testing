@@ -40,13 +40,13 @@ z QA Testera na Integration Test Engineera se zaměřením na
 ## Struktura
 
 ```
-postman/                       exportovaná kolekce Postman
+postman/                       exportovaná kolekce Postman, cvičná kopie kolekce s monitorem {{personId}}
 postman-scripts/pre-request/   generování dat (dynamická data, osoba na běh)
 postman-scripts/tests/         aserce Chai (DDT, řetěz s oraclem, smyčka)
 data/                          data/ regresní tabulka (očekávání podle zadání úlohy)
 evidence/                      očištěné výsledky skutečných běhů
 bug-reports/                   finální hlášení vad (BUG-1 až BUG-3)
-docs/                          klasifikace svátků (holiday-classification.md), poznámky z AI review
+docs/                          klasifikace svátků (holiday-classification.md), poznámky z AI review, případová studie: falešně zelené testy v Postmanu
 screenshots/                   důkazy k experimentům
 weekdays.py                    pomocný Python skript pro ověření dnů v týdnu v CSV
 ```
@@ -55,13 +55,17 @@ weekdays.py                    pomocný Python skript pro ověření dnů v týd
 
 AI jsem používal k návrhu skriptů a hlášení a každý výsledek jsem pak zkontroloval. Chyby, kterých jsme se dopustili AI i já, a jak se je podařilo zachytit, jsou v [`docs/ai-review-notes.md`](docs/ai-review-notes.md).
 
----
+## Případová studie: falešně zelené testy v Postmanu
+
+Kromě samotných testovacích kolekcí zde sdílím konkrétní technické situace z testování REST API, jejich analýzu a řešení:
+
+* [Skrytá past v podobě case-sensitivity proměnných a stavovosti dat v Postmanovi](docs/postman-silent-failure-unresolved-variable.md): pokusy na tréninkovém Vacation API (14. 11. 2026), pokusy proběhly na cvičné kopii kolekce.
+  * **Problém:** Překlep ve velikosti písmen (`{{PersonId}}` vs. `personId`) způsobil odeslání doslovného textu proměnné. V kombinaci s nevalidovaným vstupem a stavem databáze (již dříve zapsané dny) to vedlo k falešně zelenému výsledku celého DDT běhu (160/0 místo odhalení 17 vad).
+  * **Řešení a ověření:** Zavedení pravidla izolace testovacích dat (nová entita pro každý běh) a implementace „fail-safe“ hlídače v JavaScriptu (Pre-request + Post-response), jehož odolnost jsem ověřil řízenou sabotáží vstupů i samotného skriptu. Součástí je také formulace dotazu na systémového analytika ohledně validace vstupů (`200 OK` vs. `4xx`).
 
 ## Testované API
 
 Jde o školicí API vytvořené pro výuku testerů; podle zadání úlohy obsahuje záměrné chyby. Adresu služby zde neuvádím a proměnná `baseUrl` je v exportu kolekce prázdná. Písemný souhlas vlastníka se zveřejněním adresy zatím nemám. Chování ověřeno během Runneru 17. 12. 2026: 217 testů, 21 očekávaných selhání. [výstup z posledního běhu](screenshots/Run_17122026.png)
-
----
 
 ## Licence
 
