@@ -1,21 +1,21 @@
 # Případová studie: Skrytá past v podobě case-sensitivity proměnných a stavovosti dat v Postmanovi
 
-> **Rozsah a původ:** Pokusy proběhly 14. 11. 2026 na cvičné kopii kolekce „Kalendář Dovolených – Data-Driven“, ne na kolekci z repozitáře. Vacation API je tréninkové API, zveřejnění potvrdil zadavatel úkolu. Skripty v sekci 4 jsou označeny `/AI`: vznikly s pomocí AI a byly upraveny po sabotáži. Tvrzení označená `[HYPOTÉZA]` jsou odvozená, přímo neověřená.
+> **Rozsah a původ:** Pokusy proběhly 14. 11. 2026 na cvičné kopii kolekce „Kalendář Dovolených – Data-Driven“, ne na hlavní kolekci v `postman/`. Export cvičné kopie je v `postman/Vacation_Calendar_Monitor_DDT.postman_collection.json`, data pro ni jsou v `data/svatky_data_monitor_DDT.csv`. Export už obsahuje hlídač (200 testů = 40 iterací × 5), odpovídá tedy stavu ze sekce 5. Běhy ze sekce 3 (160 testů) proběhly před jeho přidáním. V exportu se kolekce jmenuje „Kalendář Dovolených - Hlídač {{personId}} (DDT)“. `[OVĚŘIT]`: odpovídá export stavu, na kterém proběhly běhy z 14. 11.? Vacation API je tréninkové, jeho adresa se v repozitáři neuvádí a písemný souhlas se zveřejněním zatím nemám (viz README). Skripty v sekci 4 jsou `/AI`: vznikly s pomocí AI a byly upraveny po sabotáži. Tvrzení `[HYPOTÉZA]` jsou odvozená, přímo neověřená.
 
 ## 1. Kontext a cíl testu
 Při datově řízeném testování (DDT – Data-Driven Testing) REST API pro rezervaci dovolených bylo cílem ověřit byznys pravidlo pro filtrování dnů:
-* **Byznys pravidlo:** Státní svátky a víkendy (sobota, neděle) se nesmí zapsat do rezervace (pravidlo ze zadání úkolu; sada zatím testuje jen svátky, víkendy ne).
-* **Testovací sada:** Celkem 40 iterací (39 státních svátků + 1 kontrolní pracovní den, např. 20. 8.), celkem 160 testů (4 testy `pm.test` na iteraci).
+* **Byznys pravidlo:** Svátky a víkendy (sobota, neděle) se nesmí zapsat do rezervace (pravidlo ze zadání úkolu; sada zatím testuje jen svátky, víkendy ne).
+* **Testovací sada:** Celkem 40 iterací (39 svátků + 1 kontrolní pracovní den, např. 20. 8.), celkem 160 testů (4 testy `pm.test` na iteraci).
 * **Očekávané chování:** V testovaném API jsou úmyslně integrované chyby v logice svátků. Správně běžící test na čisté testovací osobě má proto odhalit **17 chybně zapsaných svátků** (143 zelených, 17 červených testů).
 
 ---
 
 ## 2. Co se pokazilo (Průběh incidentu)
-Testovací sada prošla zdánlivě bez jediné chyby (160/160 zelených), čímž zamaskovala všech 17 reálných defektů v aplikaci (tzv. falešně zelený test, angl. *false pass*).
+Testovací sada prošla zdánlivě bez jediné chyby (160 zelených, 0 červených), čímž zamaskovala všech 17 chybně zapsaných svátků v aplikaci (tzv. falešně zelený test, angl. *false pass*).
 
 1. **Překlep v názvu proměnné:** Mezi proměnnými kolekce (*Collection variables*, běh měl `Environment: none`) byla definována proměnná `personId` (camelCase), ale v JSON těle požadavku (Body) bylo použito `{{PersonId}}` (PascalCase).
 2. **Chování Postmana:** Názvy proměnných v Postmanovi jsou **case-sensitive** (rozlišují velká a malá písmena). Postman proměnnou `{{PersonId}}` nerozpoznal, nevyhodil chybu a místo ID zaměstnance odeslal doslovný text `"{{PersonId}}"` (ověřeno v Postman Console).
-3. **Slabá asserce a falešná zelená:** Test neověřoval, že API svátek aktivně *odmítlo*, ale pouze to, že se v odpovědi nic nezapsalo (`"MarkedDays": []`). Protože API vrací prázdné `MarkedDays` stejně pro svátek i pro dny, které už jsou zapsané, prošly i dny, které měly odhalit chybu.
+3. **Slabá asserce a falešná zelená:** Test neověřoval, že API svátek aktivně *odmítlo*, ověřoval jen to, že (`"MarkedDays": []`) je prázdné pole. API vrací prázdné pole i pro dny, které už jsou zapsané, takže prázdná odpověď sama nic nedokazuje.
 
 ---
 
@@ -32,9 +32,9 @@ API si pamatuje již zapsané dny a při opakovaném pokusu o zápis vrací `200
 
 | Čas (14. 11. 2026) | Co Postman poslal | Stav osoby v DB | Výsledek (zelené / červené) | Vysvětlení chování |
 | :--- | :--- | :--- | :--- | :--- |
-| **12:32** | `{{PersonId}}` *(doloženo Console)* | 17 vadných dnů pravděpodobně už zapsáno, 20. 8. ne *[HYPOTÉZA]* | [**160 / 0**](../screenshots/DDT_Vacation_PersonId_run_withoutErr_1232.png) | 17 vadných svátků už bylo pro toto jméno zapsáno, API vrátilo prázdné `MarkedDays: []` a svátky prošly. Kontrolní den 20. 8. se zapsal až při tomto běhu, proto prošel také. Všech 160 testů zelených. |
-| **12:56** | `RP260` *(správná proměnná)* | Čistá osoba *(předpoklad: dosud nepoužitá)* | [**143 / 17**](../screenshots/DDT_Vacation_personId_run_17_Errs_1256.png) | **Správný výsledek.** Test odhalil všech 17 záměrných vad API (např. svátky `2028-12-25` a `2028-12-26` se chybně zapsaly). |
-| **13:10** | `{{PersonId}}` *(opakovaný běh)* | Již existující *(vč. 20. 8. z běhu 12:32)* | [**159 / 1**](../screenshots/DDT_Vacation_PersonId_run_1_Err_1310.png) | Zčervenal pouze kontrolní pracovní den (20. 8.), protože pro jméno `{{PersonId}}` už byl zapsaný z dřívějška. |
+| **12:32** | `{{PersonId}}` *(doloženo Console)* | 17 vadných dnů pravděpodobně už zapsáno, 20. 8. ne *`[HYPOTÉZA]`* | [**160 / 0**](../screenshots/DDT_Vacation_PersonId_run_withoutErr_1232.png) | `[HYPOTÉZA]` 17 vadných svátků už bylo pro toto jméno zapsáno, API vrátilo prázdné `MarkedDays: []` a svátky prošly. Kontrolní den 20. 8. se zapsal až při tomto běhu, proto prošel také. Všech 160 testů zelených. |
+| **12:56** | `RP260` *(správná proměnná)* | Čistá osoba *(předpoklad: dosud nepoužitá)* | [**143 / 17**](../screenshots/DDT_Vacation_personId_run_17_Errs_1256.png) | **Správný výsledek.** Test odhalil všech 17 chybně zapsaných svátků (např. svátky `2028-12-25` a `2028-12-26` se chybně zapsaly). |
+| **13:10** | `{{PersonId}}` *(opakovaný běh)* | Již existující *(vč. 20. 8. z běhu 12:32)* | [**159 / 1**](../screenshots/DDT_Vacation_PersonId_run_1_Err_1310.png) | `[HYPOTÉZA]` Zčervenal pouze kontrolní pracovní den (20. 8.), protože pro jméno `{{PersonId}}` už byl zapsaný z dřívějška. |
 | **13:20** | `{{PersonID}}` *(jiný překlep)* | Nová „pseudo-osoba“ | [**143 / 17**](../screenshots/DDT_Vacation_PersonID_run_17Errors_1320.png) | Nový neexistující řetězec API založilo jako čistou osobu a chovalo se stejně jako u platného ID. [Doloženo Console:](../screenshots/DDT_Vacation_Run_Concole_PersonID_1320.png) *„Zapsáno 1 dní dovolené pro osobu {{PersonID}}.“* |
 
 > **Zjištěné poznatky:** Výsledek testu závisí na stavu databáze – rozbitá proměnná prošla bez chyby (160/0) pravděpodobně proto, že pro daný řetězec už byla data v databázi zapsaná *[HYPOTÉZA]*. Ani kontrolní řádek s pracovním dnem (20. 8.) není spolehlivou ochranou proti rozbité proměnné, pokud test neběží nad čistými daty.
@@ -88,16 +88,16 @@ Nasazení hlídače rozšířilo sadu ze 160 na **200 testů** (40 iterací × 5
 
 | Scénář ověření | Výsledek | Co tento běh dokazuje |
 | :--- | :--- | :--- |
-| **1. Správná proměnná `{{personId}}` (osoba `RP281`), hlídač zapnutý** | [**200 testů, 17 červených**](../screenshots/Correct_variable_personId_monitor_enabled_200_17.png) | Hlídač je zelený ([`Console: OK`](../screenshots/Console_Variable_is_Ok.png)), test spolehlivě zachytil 17 záměrných vad API. |
+| **1. Správná proměnná `{{personId}}` (osoba `RP281`), hlídač zapnutý** | [**200 testů, 17 červených**](../screenshots/Correct_variable_personId_monitor_enabled_200_17.png) | Hlídač je zelený ([`Console: OK`](../screenshots/Console_Variable_is_Ok.png)), test spolehlivě zachytil 17 chybně zapsaných svátků. |
 | **2. Rozbitá proměnná `{{PersonId}}`, hlídač zapnutý** (jméno použité už v dřívějších bězích) | [**200 testů, 41 červených**](../screenshots/Broken_variable_PersonId_monitor_enabled_200_41.png) | Hlídač zčervenal ve všech 40 iteracích a v hlášce testu je přesné tělo požadavku. Zbývající 1 chyba je kontrolní den 20. 8. (již zapsaný z dřívějška) *[HYPOTÉZA]*. |
-| **3. Správná proměnná, hlídač vypnutý (`return;`)**, čistá osoba (projevilo se 17 vad API) | [**200 testů, 57 červených**](../screenshots/Correct_variable_monitor_disabled_200_57.png) | Hlídač **selhává bezpečně** (40× chyba `expected undefined to equal 'OK'` + 17 vad API). Vypnutí pre-requestu hlídač neukryje (ověřeno jen pro `return;`). |
+| **3. Správná proměnná, hlídač vypnutý (`return;`)**, čistá osoba (17 chybně zapsaných svátků) | [**200 testů, 57 červených**](../screenshots/Correct_variable_monitor_disabled_200_57.png) | Hlídač **selhává bezpečně** (40× chyba `expected undefined to equal 'OK'` + 17 chybně zapsaných svátků). Vypnutí pre-requestu hlídač neukryje (ověřeno jen pro `return;`). |
 
 **Stejný test, stejné datum, jiný výsledek:** test svátku `2028-12-25` skončil při správné osobě červeně (běh 12:56) a při rozbité proměnné zeleně, zatímco hlídač byl ve stejné iteraci červený (běh 18:54).
 
 ---
 
 ## 6. Otevřená otázka na systémového analytika
-Vzhledem k tomu, že při testování nebyla k dispozici kompletní specifikace API, nehlásil jsem chování serveru rovnou jako chybu, ale připravil jsem jej jako dotaz k vyjasnění validace vstupů:
+Vzhledem k tomu, že samostatná specifikace API neexistuje, k dispozici bylo jen slovní zadání úlohy, které neříká, jak má API reagovat na neplatné ID osoby, nehlásil jsem chování serveru rovnou jako chybu, ale připravil jsem jej jako dotaz k vyjasnění validace vstupů:
 
 > **Otázka na analytika:** *Má API přijmout jakýkoliv libovolný textový řetězec jako `personId` (např. neexistující ID nebo řetězec `"{{PersonId}}"`), založit ho, odpovědět `200 OK` a zapsat mu dovolenou? Neměla by na vstupu probíhat validace formátu či existence zaměstnance v číselníku, a v případě neplatného vstupu vracet klientskou chybu `4xx` (např. `400 Bad Request` nebo `404 Not Found`)?*
 

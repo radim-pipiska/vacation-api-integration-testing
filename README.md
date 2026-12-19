@@ -36,17 +36,20 @@ z QA Testera na Integration Test Engineera se zaměřením na
    Očekáváno: 217 testů, 21 neúspěšných (všechny označené `[BUG-n]`).
 3. Řetěz a smyčka: Runner → složka *Smyčka H1 → V2* → **1 iterace, bez datového souboru**
    (smyčka funguje jen v Runneru, ne při jednom *Send*).
+4. Hlídač (případová studie): importujte `postman/Vacation_Calendar_Monitor_DDT.postman_collection.json`, nastavte `baseUrl` a `personId` (pro každý běh novou osobu), Runner → datový soubor `data/svatky_data_monitor_DDT.csv` → 40 iterací.
+   Očekáváno na čisté osobě: 200 testů, 17 červených.
 
 ## Struktura
 
 ```
-postman/                       exportovaná kolekce Postman, cvičná kopie kolekce s monitorem {{personId}}
+postman/                       hlavní kolekce Postman a cvičná kopie s hlídačem (případová studie)
 postman-scripts/pre-request/   generování dat (dynamická data, osoba na běh)
 postman-scripts/tests/         aserce Chai (DDT, řetěz s oraclem, smyčka)
-data/                          data/ regresní tabulka (očekávání podle zadání úlohy)
+data/                          regresní tabulka (očekávání podle zadání úlohy), data pro hlídače
 evidence/                      očištěné výsledky skutečných běhů
 bug-reports/                   finální hlášení vad (BUG-1 až BUG-3)
-docs/                          klasifikace svátků (holiday-classification.md), poznámky z AI review, případová studie: falešně zelené testy v Postmanu
+docs/                          klasifikace svátků (holiday-classification.md), poznámky z AI review,
+                               případová studie (postman-silent-failure-unresolved-variable.md)
 screenshots/                   důkazy k experimentům
 weekdays.py                    pomocný Python skript pro ověření dnů v týdnu v CSV
 ```
@@ -59,13 +62,13 @@ AI jsem používal k návrhu skriptů a hlášení a každý výsledek jsem pak 
 
 Kromě samotných testovacích kolekcí zde sdílím konkrétní technické situace z testování REST API, jejich analýzu a řešení:
 
-* [Skrytá past v podobě case-sensitivity proměnných a stavovosti dat v Postmanovi](docs/postman-silent-failure-unresolved-variable.md): pokusy na tréninkovém Vacation API (14. 11. 2026), pokusy proběhly na cvičné kopii kolekce.
-  * **Problém:** Překlep ve velikosti písmen (`{{PersonId}}` vs. `personId`) způsobil odeslání doslovného textu proměnné. V kombinaci s nevalidovaným vstupem a stavem databáze (již dříve zapsané dny) to vedlo k falešně zelenému výsledku celého DDT běhu (160/0 místo odhalení 17 vad).
-  * **Řešení a ověření:** Zavedení pravidla izolace testovacích dat (nová entita pro každý běh) a implementace „fail-safe“ hlídače v JavaScriptu (Pre-request + Post-response), jehož odolnost jsem ověřil řízenou sabotáží vstupů i samotného skriptu. Součástí je také formulace dotazu na systémového analytika ohledně validace vstupů (`200 OK` vs. `4xx`).
+* [Skrytá past v podobě case-sensitivity proměnných a stavovosti dat v Postmanovi](docs/postman-silent-failure-unresolved-variable.md): pokusy na tréninkovém Vacation API (14. 11. 2026) proběhly na cvičné kopii kolekce (její export je v `postman/`).
+  * **Problém:** Překlep ve velikosti písmen (`{{PersonId}}` vs. `personId`) způsobil odeslání doslovného textu proměnné. Nevalidovaný vstup a (podle mé hypotézy) stav databáze s již dříve zapsanými dny vedly k falešně zelenému výsledku celého DDT běhu (160 zelených, 0 červených místo 17 červených pro 17 chybně zapsaných svátků).
+  * **Řešení a ověření:** Zavedení pravidla izolace testovacích dat (nová entita pro každý běh) a implementace „fail-safe“ hlídače v JavaScriptu (Pre-request + Post-response), jehož funkci jsem ověřil sabotáží vstupů a vypnutím skriptu. Součástí je také formulace dotazu na systémového analytika ohledně validace vstupů (`200 OK` vs. `4xx`).
 
 ## Testované API
 
-Jde o školicí API vytvořené pro výuku testerů; podle zadání úlohy obsahuje záměrné chyby. Adresu služby zde neuvádím a proměnná `baseUrl` je v exportu kolekce prázdná. Písemný souhlas vlastníka se zveřejněním adresy zatím nemám. Chování ověřeno během Runneru 17. 12. 2026: 217 testů, 21 očekávaných selhání. [výstup z posledního běhu](screenshots/Run_17122026.png)
+Jde o školicí API vytvořené pro výuku testerů; podle zadání úlohy obsahuje záměrné chyby. Adresu služby zde neuvádím a proměnná `baseUrl` je v exportech kolekcí prázdná. Písemný souhlas vlastníka se zveřejněním adresy zatím nemám. Chování ověřeno během Runneru 17. 12. 2026: 217 testů, 21 očekávaných selhání. [výstup z posledního běhu](screenshots/Run_17122026.png)
 
 ## Licence
 
